@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Metal Finds Assist",
+  "version": "0.1.0",
+  "description": "Prefill helper for metaaldetectievondst melding.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://loket.onroerenderfgoed.be/*"
+  ],
+  "action": {
+    "default_title": "Metal Finds Assist"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://loket.onroerenderfgoed.be/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

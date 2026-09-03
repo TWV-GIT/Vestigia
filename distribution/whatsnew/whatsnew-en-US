@@ -1,0 +1,14 @@
+Faster maps
+
+- Photo markers now load from cached thumbnails in the background, so the map stays responsive with large collections.
+- Tracking heatmaps and track dots render far more efficiently. Panning and toggling no longer stutter.
+
+Fixed
+
+- Finds without a usable photo showed no marker in image mode. They now fall back to their status pin.
+
+Also
+
+- Satellite tiles enabled.
+- Tracking settings and the GPS editor are now full-screen pages with a larger map.
+- Updated for Android 16.

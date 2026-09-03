@@ -1,0 +1,42 @@
+# Gradle / Android
+.gradle/
+**/build/
+local.properties
+app/release/
+artifacts/
+*.apk
+*.aab
+
+# Release signing / publishing secrets - never commit these
+keystore.properties
+play-service-account.json
+*.jks
+*.keystore
+*.p12
+*.key
+!**/debug.keystore
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Agent tooling and local working notes (kept on disk, never published)
+AGENTS.md
+.claude/
+.codex/
+CLAUDE.md
+docs/internal/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Browser extension packaging
+extension/dist/
+extension/*.zip
+
+# OS
+.DS_Store
+Thumbs.db
