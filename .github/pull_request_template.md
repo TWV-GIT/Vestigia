@@ -1,6 +1,6 @@
 ## What changed
 
-<!-- Explain the user-visible result or why the change is needed. -->
+<!-- Describe the complete feature, related batch of fixes, or substantial improvement this public PR delivers. -->
 
 ## Verification
 
