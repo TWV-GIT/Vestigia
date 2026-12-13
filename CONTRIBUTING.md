@@ -10,7 +10,7 @@ Follow the [Android Studio setup in the README](README.md#develop-on-android). B
 
 1. Make one focused change on a branch and open a pull request against `main`. Leave unrelated local work out of the pull request.
 2. Record what you verified in the pull request. Have an independent review agent inspect the diff against the current base and check the evidence. GitHub Copilot can also review automatically when code review is available for the account.
-3. Address actionable findings, recheck changed behavior, and confirm the latest commit passes the `android` GitHub check. Squash-merge only after review and checks; don't bypass branch protection. Ask the maintainer only for a product decision, device check the agent cannot perform, or a release authorization.
+3. Address findings, resolve review conversations, and confirm the latest commit passes the `android` GitHub check. Squash-merge only after review and checks; don't bypass branch protection. Ask the maintainer only for a product decision, device check the agent cannot perform, or a release authorization.
 
 An automated review can miss defects. For database, backup/restore, permission, and tracking changes, report what was exercised on an emulator or device and what remains unverified.
 

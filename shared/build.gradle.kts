@@ -11,12 +11,15 @@ kotlin {
         }
     }
 
-    val framework = XCFramework("Shared")
-    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-        target.binaries.framework {
-            baseName = "Shared"
-            isStatic = true
-            framework.add(this)
+    // A clean Android-only build doesn't need to install the Native compiler.
+    if (providers.systemProperty("os.name").get().startsWith("Mac")) {
+        val framework = XCFramework("Shared")
+        listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+            target.binaries.framework {
+                baseName = "Shared"
+                isStatic = true
+                framework.add(this)
+            }
         }
     }
 
