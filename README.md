@@ -26,27 +26,19 @@ Vestigia is built for the part of detecting that happens after the signal: recor
 | Database | Room |
 | Maps | osmdroid — no Google Maps SDK required |
 
-## Building
+## Develop on Android
 
-You need JDK 17 and the Android SDK. Android Studio ships a suitable JDK.
+Open this repository's root in Android Studio (the folder containing `settings.gradle.kts`). Use JDK 17 or a compatible Android Studio bundled JDK, and install Android SDK Platform 36 when prompted. Select the `app` run configuration and press **Run** with an emulator or Android phone connected. No keys or signing setup are required for debug builds.
 
-```bash
-git clone https://github.com/TWV-GIT/Vestigia.git
+From the Android Studio terminal, run one command before you push:
+
+```powershell
+.\gradlew.bat verifyAndroid
 ```
 
-Then from the repository root:
+On macOS or Linux use `./gradlew verifyAndroid`. The command builds the debug app, runs Android and shared unit tests, and checks Android lint. GitHub Actions runs it on pull requests and pushes to `main`, and also builds an unsigned release APK.
 
-```bash
-./gradlew :app:assembleDebug
-```
-
-On Windows, use `.\gradlew.bat` instead. The debug build works out of the box with no configuration and no API keys.
-
-Common checks:
-
-```bash
-./gradlew :app:testDebugUnitTest :app:lintDebug
-```
+If the Windows terminal cannot find Java, set `$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'` first if Android Studio is installed there.
 
 ## Configuration
 
@@ -58,7 +50,7 @@ All configuration is optional — the app builds and runs without any of it.
 MAPTILER_API_KEY=your_key_here
 ```
 
-It can also be supplied as a Gradle property or a `MAPTILER_API_KEY` environment variable. Without a key, the app simply omits the satellite layer.
+It can also be supplied as a Gradle property. Without a key, the app simply omits the satellite layer.
 
 **Release signing.** Only needed if you are producing signed release builds. Copy `keystore.properties.example` to `keystore.properties` and fill it in, or set the `VESTIGIA_KEYSTORE_FILE`, `VESTIGIA_KEYSTORE_PASSWORD`, `VESTIGIA_KEY_ALIAS` and `VESTIGIA_KEY_PASSWORD` environment variables. Without these, release builds are simply left unsigned — CI and fresh clones are unaffected.
 
@@ -70,11 +62,14 @@ app/                  Android application (Kotlin/Compose)
   src/test/           JVM unit tests
   src/androidTest/    Instrumentation tests
   schemas/            Exported Room schemas
+shared/               Platform-independent Kotlin rules and tests
 docs/                 Product spec, architecture decisions, release notes
 extension/            Browser extension prototype for assisted form prefill
 scripts/              Play Store publishing helper
 .github/workflows/    CI
 ```
+
+See [Android and iOS architecture](docs/ARCHITECTURE.md) for what belongs in `shared/` and how the first shared screen will be evaluated.
 
 ## Privacy
 

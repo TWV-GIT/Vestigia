@@ -1,7 +1,7 @@
 package be.wolf.metalfinds.data
 
 /**
- * Central status transition policy for detail/edit workflow.
+ * Allowed find status transitions for editing and reporting.
  */
 object FindStatusPolicy {
     const val DRAFT = "draft"

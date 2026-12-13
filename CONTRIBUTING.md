@@ -2,32 +2,30 @@
 
 Thanks for your interest in the project. Vestigia is a hobby project maintained in spare time, so please open an issue to discuss substantial changes before writing them — it saves everyone effort if a change is not a fit.
 
-## Getting set up
+## Getting set up and checking changes
 
-You need JDK 17 and the Android SDK. No API keys are required for a debug build.
+Follow the [Android Studio setup in the README](README.md#develop-on-android). Before opening a pull request, run `verifyAndroid` with the Gradle wrapper using the command shown there. The workflow also checks the release build.
 
-```bash
-./gradlew :app:assembleDebug
-```
+## How agents deliver changes
 
-## Before opening a pull request
+1. Make one focused change on a branch and open a pull request against `main`. Leave unrelated local work out of the pull request.
+2. Record what you verified in the pull request. Have an independent review agent inspect the diff against the current base and check the evidence. GitHub Copilot can also review automatically when code review is available for the account.
+3. Address actionable findings, recheck changed behavior, and confirm the latest commit passes the `android` GitHub check. Squash-merge only after review and checks; don't bypass branch protection. Ask the maintainer only for a product decision, device check the agent cannot perform, or a release authorization.
 
-Please make sure these pass:
-
-```bash
-./gradlew :app:testDebugUnitTest :app:lintDebug
-```
-
-CI runs the same checks, plus a release assembly, on every push.
+An automated review can miss defects. For database, backup/restore, permission, and tracking changes, report what was exercised on an emulator or device and what remains unverified.
 
 ## Guidelines
 
 - **Match the surrounding code.** Kotlin official style, as configured in `gradle.properties`. Follow the conventions of the file you are editing rather than introducing new ones.
 - **Keep pull requests focused.** One concern per PR; unrelated cleanups are much easier to review separately.
-- **Add tests for logic changes.** Unit tests live in `app/src/test/`.
+- **Add tests for logic changes.** Android tests live in `app/src/test/`; platform-independent tests live in `shared/src/commonTest/`.
 - **Database changes need a migration.** Room schemas are exported to `app/schemas/` and must be committed alongside any entity change.
 - **Never commit secrets.** `local.properties`, `keystore.properties`, `play-service-account.json` and `.env` are git-ignored and must stay that way. API keys belong in `local.properties` or environment variables.
 - **Be careful with location data.** Do not commit real find coordinates, exports, or screenshots that reveal sensitive sites.
+
+## Publishing an Android release
+
+After the checks pass, bump `versionCode` and `versionName` in `app/build.gradle.kts`. Build the signed bundle on Windows with `.\gradlew.bat :app:bundleRelease`, then upload it manually in Play Console or run `py -3 scripts/publish_play.py --track internal` to create an internal draft. The script requires the Play service account and its Python dependencies; see the header of [`scripts/publish_play.py`](scripts/publish_play.py). Tag the commit after confirming the release version so you can find it later.
 
 ## Reporting bugs
 

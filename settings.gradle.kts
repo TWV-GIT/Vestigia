@@ -14,5 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "metal-finds"
+rootProject.name = "Vestigia"
 include(":app")
+include(":shared")
