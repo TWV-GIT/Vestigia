@@ -6,13 +6,13 @@ Thanks for your interest in the project. Vestigia is a hobby project maintained 
 
 Follow the [Android Studio setup in the README](README.md#develop-on-android). Before opening a pull request, run `verifyAndroid` with the Gradle wrapper using the command shown there. The workflow also checks the release build.
 
-## How agents deliver changes
+## Submitting changes
 
 1. Keep small fixes, experiments, and intermediate commits local or on a private development remote. Open a public pull request against `main` for a complete feature, a coherent batch of related fixes, or a substantial improvement that is ready to verify. Leave unrelated work out.
-2. Record what you verified in the pull request. Have an independent review agent inspect the diff against the current base and check the evidence. GitHub Copilot can also review automatically when code review is available for the account.
-3. Address findings, resolve review conversations, and confirm the latest commit passes the `android` GitHub check. Squash-merge only after review and checks; don't bypass branch protection. Ask the maintainer only for a product decision, device check the agent cannot perform, or a release authorization.
+2. Explain what improves and how you checked it. Keep the title and description in plain language and focused on the project change. Have the changes reviewed independently.
+3. Address findings, resolve review conversations, and confirm the latest commit passes the `android` GitHub check. Squash-merge after review and checks.
 
-An automated review can miss defects. For database, backup/restore, permission, and tracking changes, report what was exercised on an emulator or device and what remains unverified.
+For database, backup/restore, permission, and tracking changes, report what was exercised on an emulator or device and what remains unverified.
 
 If the project uses a private development remote, keep both remotes in the same local checkout. Create the public promotion branch from public `main` and apply only the selected changes. Review its diff and history before the first public push; keep private development branches off the public remote.
 

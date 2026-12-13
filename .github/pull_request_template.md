@@ -1,11 +1,7 @@
-## What changed
+## What this improves
 
 <!-- Describe the complete feature, related batch of fixes, or substantial improvement this public PR delivers. -->
 
-## Verification
+## How it was checked
 
-<!-- List checks actually run and any device, data migration, or privacy behavior still unverified. -->
-
-## Review
-
-<!-- Record independent review findings, their resolution, and decisions that need the maintainer. -->
+<!-- In plain language, say what was tested and what still needs checking. -->
